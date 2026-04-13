@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package spatial;
+
+service SpatialService {
+  rpc QuerySpatial (SpatialQueryRequest) returns (SpatialQueryResponse);
+  rpc AnalyzeSpatial (SpatialAnalysisRequest) returns (SpatialAnalysisResponse);
+}
+
+message SpatialQueryRequest {
+  double lat = 1;
+  double lng = 2;
+  double radius = 3;
+  string query_type = 4;
+}
+
+message SpatialQueryResponse {
+  repeated SpatialFeature features = 1;
+  int32 total = 2;
+}
+
+message SpatialFeature {
+  string id = 1;
+  string type = 2;
+  Geometry geometry = 3;
+  map<string, string> metadata = 4;
+}
+
+message Geometry {
+  string type = 1;
+  repeated double coordinates = 2;
+}
+
+message SpatialAnalysisRequest {
+  string area_id = 1;
+  string analysis_type = 2;
+  map<string, string> params = 3;
+}
+
+message SpatialAnalysisResponse {
+  string result = 1;
+  repeated AnalysisInsight insights = 2;
+}
+
+message AnalysisInsight {
+  string type = 1;
+  string description = 2;
+  double confidence = 3;
+}
